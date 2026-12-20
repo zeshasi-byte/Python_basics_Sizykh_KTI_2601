@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0" type="device">
+  <diagram id="crm11" name="Модель данных CRM 1.1">
+    <mxGraphModel dx="1200" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="CRM преподавателя английского языка — 1.1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontColor=#17243B;fontSize=28;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="25" width="1080" height="45" />
+        </mxCell>
+        <mxCell id="subtitle" value="Модель данных · 4 сущности · 22 атрибута · локальный JSON" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontColor=#17243B;fontSize=16;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="74" width="1080" height="28" />
+        </mxCell>
+        <mxCell id="tariff" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#17243B;&quot;&gt;Tariff — Тариф&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #7891B3;margin-top:8px;padding-top:8px;line-height:1.55;&quot;&gt;&lt;b&gt;id&lt;/b&gt; : int (1 или 2)&lt;br&gt;name : str&lt;br&gt;price : int&lt;/div&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;fontFamily=Arial;fontSize=14;fontColor=#17243B;strokeColor=#7891B3;fillColor=#F1F5F9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="140" width="350" height="145" />
+        </mxCell>
+        <mxCell id="group" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#17243B;&quot;&gt;Group — Группа&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #7891B3;margin-top:8px;padding-top:8px;line-height:1.55;&quot;&gt;&lt;b&gt;id&lt;/b&gt; : int&lt;br&gt;name : str&lt;br&gt;level : str&lt;/div&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;fontFamily=Arial;fontSize=14;fontColor=#17243B;strokeColor=#7891B3;fillColor=#F1F5F9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="775" y="140" width="350" height="145" />
+        </mxCell>
+        <mxCell id="student" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#17243B;&quot;&gt;Student — Ученик&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #7891B3;margin-top:8px;padding-top:8px;line-height:1.55;&quot;&gt;&lt;b&gt;id&lt;/b&gt; : int&lt;br&gt;full_name : str&lt;br&gt;phone : str&lt;br&gt;level : str&lt;br&gt;&lt;b&gt;individual_tariff_id&lt;/b&gt; : int / None&lt;br&gt;&lt;b&gt;group_tariff_id&lt;/b&gt; : int / None&lt;br&gt;&lt;b&gt;group_id&lt;/b&gt; : int / None&lt;br&gt;comment : str&lt;/div&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;fontFamily=Arial;fontSize=14;fontColor=#17243B;strokeColor=#7891B3;fillColor=#F1F5F9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="410" width="350" height="270" />
+        </mxCell>
+        <mxCell id="lesson" value="&lt;div style=&quot;font-size:17px;font-weight:bold;color:#17243B;&quot;&gt;Lesson — Занятие&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #7891B3;margin-top:8px;padding-top:8px;line-height:1.55;&quot;&gt;&lt;b&gt;id&lt;/b&gt; : int&lt;br&gt;lesson_type : str&lt;br&gt;&lt;b&gt;student_id&lt;/b&gt; : int / None&lt;br&gt;&lt;b&gt;group_id&lt;/b&gt; : int / None&lt;br&gt;date : str&lt;br&gt;start_time : str&lt;br&gt;duration : int&lt;br&gt;status : str&lt;/div&gt;" style="rounded=1;arcSize=5;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingTop=10;spacingLeft=14;fontFamily=Arial;fontSize=14;fontColor=#17243B;strokeColor=#7891B3;fillColor=#F1F5F9;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="775" y="410" width="350" height="270" />
+        </mxCell>
+        <mxCell id="e1" value="1 → 0..N · individual_tariff_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=12;fontColor=#17243B;labelBackgroundColor=#FFFFFF;exitX=0.22;exitY=1;entryX=0.22;entryY=0;" edge="1" parent="1" source="tariff" target="student">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="1 → 0..N · group_tariff_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=12;fontColor=#17243B;labelBackgroundColor=#FFFFFF;exitX=0.78;exitY=1;entryX=0.78;entryY=0;" edge="1" parent="1" source="tariff" target="student">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="1 → 0..N · group_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=12;fontColor=#17243B;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.16;" edge="1" parent="1" source="group" target="student">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="600" y="212" />
+              <mxPoint x="600" y="453" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="1 → 0..N · group_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=12;fontColor=#17243B;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="group" target="lesson">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="1 → 0..N · student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=1.5;endArrow=block;endFill=1;fontFamily=Arial;fontSize=12;fontColor=#17243B;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.67;entryX=0;entryY=0.67;" edge="1" parent="1" source="student" target="lesson">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="notes" value="&lt;b&gt;Правила:&lt;/b&gt; группа у ученика необязательна; индивидуальный и групповой форматы совместимы.&lt;br&gt;У занятия ровно одна цель: ученик или группа. Внешние ссылки проверяются Python.&lt;br&gt;Тарифы фиксированы: 1 — индивидуальный, 2 — групповой. Преподаватель не является отдельной сущностью." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontColor=#17243B;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="75" y="715" width="1050" height="85" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
